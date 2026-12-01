@@ -3787,6 +3787,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#phone .m-bs .sbs .sbs-tg img{transition:none}}
 /* Sticky player filters: stick right under the sticky squad card (List + Cards) */
 #phone :is(#squad-x,#squad-v) .p-pg>.p-so{position:sticky;top:calc(var(--psb-h,0px) + 8px);z-index:5;background:#eff2fa;box-shadow:0 -8px 0 #eff2fa,0 8px 0 #eff2fa;padding-top:0;padding-bottom:0}
+#phone.v-c3:not(.lv) #squad-v .p-pg>.p-so{top:var(--psb-h,0px);margin-top:8px;margin-bottom:-8px;padding-top:8px;padding-bottom:8px;opacity:1;background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:none}
 #phone.lv :is(#squad-x,#squad-v) .p-pg>.p-so,html.dark #phone :is(#squad-x,#squad-v) .p-pg>.p-so{background:var(--sem-bg-page,#0f1218);box-shadow:0 -8px 0 var(--sem-bg-page,#0f1218),0 8px 0 var(--sem-bg-page,#0f1218)}
 #phone :is(#squad-x,#squad-v) .vk-note b{font-weight:600}
 #phone :is(#squad-x,#squad-v) .mk-l{display:block;font:600 11px/14px var(--font-ui);font-style:normal;color:var(--sem-text-gray-subtle,#5d6b82);text-align:right}
@@ -4014,8 +4015,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #phone.v-c3 #squad-v .c3-v{min-width:48px;width:72px;flex:none;padding:12px 0;font:700 14px/16px Ubuntu,var(--font-ui);color:var(--sem-color-text-highlight,#3a7824);white-space:nowrap}
 #phone.v-c3 #squad-v .c3-r.on .c3-v{background:var(--sem-color-bg-primary-default,#ff3c00);color:var(--sem-color-text-absolute-white,#fff)} /* active selection (Figma 7145-114799) */
 #phone.v-c3 #squad-v .c3-x{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;box-sizing:border-box;padding:4px 6px;border:1px solid var(--sem-color-border-container-lowest,#e2e8f8);border-radius:4px;background:var(--sem-color-bg-container-lowest-default,#fff);cursor:pointer}
-#phone.v-c3 #squad-v .c3-l5 i.last.last{margin-bottom:0}
-#phone.v-c3 #squad-v .c3-l5 i.last::after{content:none!important}
 #phone.v-c3 #squad-v .c3-na .gl-sw{margin-top:4px}
 /* 1 Dec: the set-squad summary uses the target tile fonts (name = tiny-text/medium, value = 14 Bold) */
 #phone.v-c3 #squad-v .vk-lk .vk-tro .vk-tn.vk-tn{font:550 12px/16px var(--global-typography-font-family-Ubuntu,'Ubuntu Sans'),var(--font-ui)!important;color:var(--sem-color-text-gray-emphasis,#151923)}
@@ -4041,6 +4040,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #phone.v-c3.lv #squad-v .c3-r.on{border-color:rgba(255,60,0,.45)}
 /* 1 Dec · Figma 7284:215148: target tile 8/16/8/12, stepper 40px buttons, selected = #db3300 border + white value box, bin = 20px round badge on the right edge */
 #phone.v-c3 #squad-v .c3-r.c3-r.on{padding-right:16px}
+#phone.v-c3 #squad-v .c3-r.c3-r:not(.c3-na){padding-right:16px}
+#phone.v-c3:not(.lv) #squad-v .c3-r.c3-r.c3-r{background:linear-gradient(to bottom,var(--sem-color-overlay-gray-pale-low,rgba(255,255,255,.15)),var(--sem-color-overlay-gray-pale-medium,rgba(255,255,255,.4)))}
+#phone.v-c3:not(.lv) #squad-v .p-sb .pf-bar.vk-pc.vk-pc.vk-pc{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#phone.v-c3:not(.lv) #squad-v .vk-hdw.vk-hdw{border-radius:12px 12px 0 0!important;box-shadow:inset 1px 0 0 rgba(255,255,255,.65),inset -1px 0 0 rgba(255,255,255,.65),inset 0 1px 0 rgba(255,255,255,.65)!important}
+#phone.v-c3:not(.lv) #squad-v .p-sb.vk-ns.vk-ns{box-shadow:inset 1px 0 0 rgba(255,255,255,.65),inset -1px 0 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.65),0 4px 16px rgba(21,25,35,.08)!important}
+#phone.v-c3:not(.lv) #squad-v .p-sb .pf-bar{position:relative;isolation:isolate;overflow:hidden}
+#phone.v-c3:not(.lv) #squad-v .p-sb .pf-bar::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;aspect-ratio:356/63;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='356' height='132' viewBox='0 0 356 132' preserveAspectRatio='none'%3E%3Cpath d='M356 68.5L0 0V93.6951L65.235 83.9654L55.8328 113.238L307.367 77.4835L289.855 132L356 122.597V68.5Z' fill='white'/%3E%3C/svg%3E") no-repeat 0 100%/100% auto;pointer-events:none}
+#phone.v-c3 #squad-v .p-sb .vk-pc .vk-top{padding-bottom:8px}
+#phone.v-c3 #squad-v .p-sb .vk-pc .vk-hd{height:18px;min-height:0}
+#phone.v-c3 #squad-v .p-sb .vk-pc .vk-hd b{display:block}
 #phone.v-c3 #squad-v .c3-r.c3-r{padding:8px 12px;gap:8px;border-color:var(--sem-color-border-off-gray-subtle,#d1d9eb)} /* unselected = Figma 7284:215071, selected = 7288:202984; 12px left and right in both */
 #phone.v-c3 #squad-v .c3-r .c3-x.c3-x:disabled{display:none} /* the bin only exists on a selected tile and never takes space */
 #phone.v-c3.lv #squad-v .c3-r.c3-r{border-color:#3b4863}
