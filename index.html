@@ -4083,6 +4083,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* 2 Dec · Cards - Targets: centred "Statistic not available" on the card, and the Edit button centred in the betslip squad */
 #phone.v-c3 #squad-v .c2 .c2-ct:has(.c2-na){align-items:center;justify-content:center;text-align:center}
 #phone.v-c3 .m-bs .sbs.sbs>.sbs-e.c3-ped.c3-ped{align-items:center;justify-content:center;text-align:center;line-height:14px;padding-top:0;padding-bottom:0} /* the label is centred inside the pill; the pill stays where it was */
+#phone.v-c3 #squad-v .p-tl>.vx-lu.vx-lu.vx-lu{padding-top:4px;padding-bottom:4px} /* 2 Dec: 4px more above and below the Expected lineups / Substitutes badges */
+/* 2 Dec · Cards - Targets: edit mode buttons (Figma 7401-109412): glass group over the betslip, Exit outlined + Save neutral, betslip content at 50% */
+#phone.v-c3 .c3-eg.c3-eg{left:8px;right:8px;height:48px;padding:8px;gap:8px;align-items:center;border-radius:8px;background:var(--sem-color-overlay-gray-pale-medium,rgba(255,255,255,.4));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--sem-color-text-gray-emphasis,#151923);box-shadow:none;overflow:visible}
+#phone.v-c3 .c3-eg.c3-eg[hidden]{display:none}
+#phone.v-c3 .c3-eg.c3-eg>i{display:none}
+#phone.v-c3 .c3-eg.c3-eg>button{height:32px;min-width:26px;padding:6px 8px;box-sizing:border-box;border-radius:8px;font:750 14px/20px Ubuntu,var(--font-ui);text-transform:none;text-align:center}
+#phone.v-c3 .c3-eg.c3-eg>button[data-act="mVkCancel"]{border:1px solid var(--sem-color-border-gray-emphasis,#151923);background:rgba(255,255,255,.01);color:var(--sem-color-text-gray-emphasis,#151923)}
+#phone.v-c3 .c3-eg.c3-eg>button:not([data-act="mVkCancel"]){border:0;background:var(--sem-color-bg-gray-emphasis-default,#151923);color:var(--sem-color-text-gray-inverted,#fff)}
+#phone.v-c3.c3-edd .k-fab .h-body>*{opacity:.5}
+#phone.v-c3.lv .c3-eg.c3-eg{background:rgba(21,25,35,.4);color:#f5f7fa}
+#phone.v-c3.lv .c3-eg.c3-eg>button[data-act="mVkCancel"]{border-color:#f5f7fa;color:#f5f7fa}
+#phone.v-c3.lv .c3-eg.c3-eg>button:not([data-act="mVkCancel"]){background:#f5f7fa;color:#151923}
+/* 2 Dec · Cards - Targets: Continue to targets sits on the same glass background as the edit buttons */
+#phone.v-c3 #squad-v .c2-go.c2-go{width:calc(100% - 16px);height:48px;margin:4px 8px -32px;bottom:-16px;padding:8px 16px;background:var(--sem-color-overlay-gray-pale-medium,rgba(255,255,255,.4));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:none}
+#phone.v-c3 #squad-v .c2-go.c2-go::before{content:"";position:absolute;inset:8px;z-index:-1;border-radius:8px;background:var(--sem-color-bg-gray-emphasis-default,#151923);box-shadow:0 4px 12px rgba(21,25,35,.18)}
+#phone.v-c3.lv #squad-v .c2-go.c2-go{background:rgba(21,25,35,.4)}
+#phone.v-c3.lv #squad-v .c2-go.c2-go::before{background:#f5f7fa;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+/* 2 Dec · Cards - Targets: − / + grow a little and settle back when pressed */
+@keyframes c3Pop{0%{scale:1}35%{scale:1.16}70%{scale:.95}100%{scale:1}}
+#phone.v-c3 #squad-v .c3-b.c3-bpop{animation:c3Pop .28s cubic-bezier(.3,.7,.3,1) both}
+@media (prefers-reduced-motion: reduce){#phone.v-c3 #squad-v .c3-b.c3-bpop{animation:none}}
 @keyframes sqUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes sqNum{0%{opacity:0;transform:translateY(12px) scale(1)}55%{opacity:1;transform:translateY(0) scale(1.45)}100%{opacity:1;transform:translateY(0) scale(1.15)}}
 @keyframes sqSq{0%{opacity:1;transform:scaleX(1)}70%{opacity:.85}100%{opacity:0;transform:scaleX(.14);filter:blur(2px)}}
@@ -5675,7 +5696,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
     const sec=(cls,t,sub)=>`<div class="m-sec ${cls}"><b>${t}</b><span>${sub}</span></div>`;
     const sc=SCN.find(x=>x[0]===S.scn);
     return `<div class="m-sh"><b>Prototype controls</b><span>Squad Builder · ${V?'3':U?'H':T?'F':R?'G':Q?'E':P?'D':N?'B':O?'C':'A'} — not part of the product UI</span></div>
-      <label class="m-allv"><input type="checkbox" data-allv${allV?' checked':''}><span>Show all versions<small>A, B, E, F, G and H in the sidebar</small></span></label>
+      ${C3()?'':`<label class="m-allv"><input type="checkbox" data-allv${allV?' checked':''}><span>Show all versions<small>A, B, E, F, G and H in the sidebar</small></span></label>`}
       <div class="m-live" role="group" aria-label="Event state"><button data-act="mLive" data-v="pre" aria-pressed="${!window.__LV}">Pre event</button><button data-act="mLive" data-v="live" aria-pressed="${!!window.__LV}">Live event</button></div>
       
       ${(window.__LV&&V&&!W)?`<button class="m-lvo" data-act="mLvo" aria-pressed="${!!window.__lvoOn}">⚡️Live odds change</button>`:''}
@@ -5697,7 +5718,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
       ${row('Lineups',kChips([['none','Not published'],['exp','Expected'],['conf','Confirmed']],S.lu||'none','mLu','lu'),(V&&!W)?{none:'No lineup yet: one player list.',exp:'The list splits into Expected lineups (expected XI) and Substitute lineups.',conf:'About 1h before kick-off the heading changes to ✓ Confirmed lineups; the rest stay under Substitute lineups.'}[S.lu||'none']:{none:'No lineup yet: no lineup tag on players.',exp:'Expected lineups: players in the expected XI get an "In expected XI" tag.',conf:'About 1h before kick-off: players in the confirmed XI get an "In confirmed XI" tag.'}[S.lu||'none'])}
       ${(X||v==='v')?`${C2()?`<button class="m-lvo m-avgb" data-act="mAvg" aria-pressed="${!window.__avg}" style="margin-top:16px">Odds instead of average</button>`:`<button class="m-lvo m-avgb" data-act="mAvg" aria-pressed="${!!window.__avg}" style="margin-top:16px">Average instead of odds</button>`}${C2()?'':`<button class="m-lvo m-swb" data-act="mSwOpt" aria-pressed="${!!window.__sw}" style="margin-top:8px">Stats / Odds switch in filters</button>`}`:''}
       ${(X||v==='v')?`<button class="m-lvo m-onbb${S.onbForce&&!S.onb?' on':''}" data-act="mOnbShow" aria-pressed="${!!(S.onbForce&&!S.onb)}" style="margin-top:8px">Onboarding</button>`:''}
-      ${C2()?`<button class="m-lvo m-edwb" data-act="mEdWip" aria-pressed="${EDW()}" style="margin-top:8px">Edit - WIP</button>`:''}
+      ${C2()&&!C3()?`<button class="m-lvo m-edwb" data-act="mEdWip" aria-pressed="${EDW()}" style="margin-top:8px">Edit - WIP</button>`:''}
       <div hidden><!-- Availability timing + Business rules hidden from Prototype controls -->${row('Availability timing',kChips([['open','Available now'],['window','Opens 24h before'],['realtime','Real-time pricing']],S.avail,'mAvail','av'),{open:'Squad Builder is fully priced and open.',window:'A locked card with a countdown until the window opens (24 or 48h before kick-off).',realtime:'Players and goals appear as they\'re priced; the rest show "Pricing soon".'}[S.avail])}
 
       ${sec('rule','Business rules','Set by product, trading and compliance')}
@@ -5774,12 +5795,12 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
 `<svg width="208" height="117" viewBox="0 0 208 117" aria-hidden="true"><defs><linearGradient id="oc2s${v}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffcbbd"/><stop offset="1" stop-color="#db3300"/></linearGradient></defs><rect width="208" height="117" fill="#eff2fa"/>
  ${obTile(7,'Shots',[6,5,7,6,9],7,true,'shots')}${obTile(62,'Goals',[2,1,0,1,0],3,false,'goals')}</svg>`,
 `<svg width="208" height="117" viewBox="0 0 208 117" aria-hidden="true"><rect width="208" height="117" fill="#eff2fa"/>
- <path d="M0 42a10 10 0 0 1 10-10h188a10 10 0 0 1 10 10v75H0z" fill="#fff"/><path d="M0 42a10 10 0 0 1 10-10h188a10 10 0 0 1 10 10" fill="none" stroke="#ff3c00" stroke-width="1.5"/>
+ <g transform="translate(10 -8.9) scale(.904)"><rect x="0" y="32" width="208" height="85" rx="10" fill="#fff"/><path d="M0 42a10 10 0 0 1 10-10h188a10 10 0 0 1 10 10" fill="none" stroke="#ff3c00" stroke-width="1.5"/>
  <rect x="10" y="42" width="22" height="22" rx="5" fill="#f7f9fc" stroke="#e2e8f8"/><image href="${KA}fab_trash.svg" x="14.5" y="46.5" width="13" height="13"/>
  <text x="40" y="51.5" ${OBF} font-size="10" font-weight="700" fill="#151923">Squad Builder (1)</text><text x="40" y="62" ${OBF} font-size="8" fill="#2a3346">Shots 7+</text>
  <path d="M153 42h41a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-46l5.5-11.5z" fill="#ff3c00"/><text x="176" y="57" text-anchor="middle" ${OBF} font-size="10" font-weight="700" fill="#fff">2.73</text>
  <rect x="10" y="76" width="58" height="28" rx="6" fill="#fff" stroke="#d1d9eb"/><text x="18" y="93.5" ${OBF} font-size="9" font-weight="700" fill="#151923">10,00 €</text>
- <rect x="74" y="76" width="124" height="28" rx="6" fill="#35a45d"/><text x="136" y="88.5" text-anchor="middle" ${OBF} font-size="8.5" font-weight="700" fill="#fff">BET NOW</text><text x="136" y="98" text-anchor="middle" ${OBF} font-size="6.5" fill="#fff">Potential winnings 27,31€</text></svg>`];
+ <rect x="74" y="76" width="124" height="28" rx="6" fill="#35a45d"/><text x="136" y="88.5" text-anchor="middle" ${OBF} font-size="8.5" font-weight="700" fill="#fff">BET NOW</text><text x="136" y="98" text-anchor="middle" ${OBF} font-size="6.5" fill="#fff">Potential winnings 27,31€</text></g></svg>`];
   const OBT=[['Build your squad','Pick 3–5 players from either team. Any positions work.'],['Set squad targets','Add at least one target, like 7+ shots, that your players hit together.'],['One set of odds for the squad','The odds cover the whole squad. If a player doesn\'t start, the bet is voided and your stake is returned.']];
   function mOnb(){ if((V&&!S.onbForce)||!M||O||(N&&!S.npage)||(!N&&!S.onbReady)||S.onb||S.placed||S.avail==='window'||S.op==='none') return ''; const i=S.onbStep||0, last=i===OBT.length-1;
     return `<div class="m-pop" role="dialog" aria-label="Squad Builder introduction, step ${i+1} of ${OBT.length}"><div class="m-pop-ptr"><svg width="224" height="6" viewBox="0 0 224 6" aria-hidden="true"><path d="M15.414 1.414L20 6H8L12.586 1.414C13.367.633 14.633.633 15.414 1.414Z" fill="#343f56"/></svg></div>
@@ -6485,7 +6506,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
     fab.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); if(!el) return;
       if(/^m[A-Z]/.test(el.dataset.act)||el.dataset.act==='slip'||el.dataset.act==='pBackPick'||el.dataset.act==='pCont'){act(el.dataset.act,el.dataset);return;}
       if(el.dataset.act==='fabClear'&&M&&S._single){S.sels=[];render();return;}
-      if(el.dataset.act==='fabClear'){S.targets=[];if(M){S.slip=false;S.combo=false;}render();}
+      if(el.dataset.act==='fabClear'){S.targets=[];if(M){S.slip=false;S.combo=false;}if(C3()){S.pcont=false;S.step='squad';S.psel=[...S.squad];S.vEdit=false;S._bsSnap=null;S._edFrom=null;S._wdir='b';} /* 2 Dec · Cards - Targets: deleting the betslip lands on the first step */render();}
       else if(el.dataset.act==='fabEdit'){const i=fab.querySelector('.h-stk input'); i&&i.focus(); i&&i.select();}
       else if(el.dataset.act==='fabBet'){ if(!(+S.stake>0)) return; if(M){ if(S._single){S.modal={t:'rc1'};S.bsAnim=true;render();return;} mPlace();return;} S.placed=true; S.done=true; render(); bumpSlip('Your bet was placed'); }
       else if(el.dataset.act==='fabMax'){fab.classList.remove('min');}
@@ -6531,7 +6552,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
       <button class="h-bet" data-act="fabBet"><b>BET NOW</b><span class="h-pw2">Potential winnings ${eur((+S.stake||0)*mTot())}</span></button></div></div>`}`;
   }
   const frz=f=>{ if(!(S.vEdit&&S._bsSnap)) return f(); const a=S.squad,b=S.targets; S.squad=S._bsSnap.squad; S.targets=S._bsSnap.targets; try{ return f(); } finally { S.squad=a; S.targets=b; } }; /* 18 Nov: while editing, the betslip bar and sheet show what is in the betslip until Update your squad */
-  function edPos(){ if(!edGo) return; const ph=document.getElementById('phone'); if(fab&&!fab.hidden&&fab.offsetHeight){ edGo.style.top=Math.round(fab.offsetTop+(fab.offsetHeight-40)/2)+'px'; edGo.style.bottom='auto'; } else { edGo.style.top='auto'; edGo.style.bottom='76px'; } }
+  function edPos(){ if(!edGo) return; const ph=document.getElementById('phone'); if(fab&&!fab.hidden&&fab.offsetHeight){ edGo.style.top=Math.round(fab.offsetTop+(C3()?6:(fab.offsetHeight-40)/2))+'px'; edGo.style.bottom='auto'; } else { edGo.style.top='auto'; edGo.style.bottom='76px'; } }
   function updFab(){ return frz(updFab0); }
   function updFab0(){
     if(!fab) return;
@@ -6549,6 +6570,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
     document.getElementById('phone').classList.toggle('v-qbs',!!(V&&!W&&window.__sbBot&&act&&show&&sbOn&&S.slip&&S.pcont&&!S._vadd)); /* squad bottom: the betslip bar only after Add to betslip */ {const ph_=document.getElementById('phone'), mq_=()=>{ if(ph_.classList.contains('v-qbs')&&fab.offsetHeight) ph_.style.setProperty('--qbs-h',fab.offsetHeight+'px'); }; mq_(); setTimeout(mq_,0); setTimeout(mq_,450);} /* filters bottom, targets step: the quick betslip drawer replaces the dock (Figma 6679-90549) */
     fab.hidden=!show; fabOn=show; if(scr) scr.classList.toggle('has-fab',show); document.getElementById('phone').classList.toggle('fab-on',show);
   }
+  if(v==='v') root.addEventListener('click',e=>{ const bt=e.target.closest&&e.target.closest('.c3-b[data-id]'); if(!bt||!C3()) return; const id=bt.dataset.id, dd=bt.dataset.d; setTimeout(()=>{ const nb=root.querySelector('.c3-b[data-id="'+id+'"][data-d="'+dd+'"]'); if(!nb) return; nb.classList.remove('c3-bpop'); void nb.offsetWidth; nb.classList.add('c3-bpop'); setTimeout(()=>nb.classList.remove('c3-bpop'),320); },0); },true); /* 2 Dec · Cards - Targets: press feedback on − / + (the tile re-renders, so the new button plays it) */
   if(v==='v') document.addEventListener('screenchange',()=>setTimeout(()=>{ const sc2=root.closest('.screen'); if(sc2&&sc2.classList.contains('active')&&(!sc2.classList.contains('x-tabmode')||!!sc2.querySelector('.p-tl.v-car')!==CAR()||!!sc2.querySelector('.p-t.c2')!==C2())){ render(); } },0));
   if(V&&!W) document.addEventListener('sbpos',()=>{ const sc2=root.closest('.screen'); if(sc2&&sc2.classList.contains('active')) render(); else if(fab) updFab(); });
   if(V&&!W){ const sc2=root.closest('.screen'); sc2&&sc2.addEventListener('click',e=>{ if(!window.__sbBot||!S.pcont) return; const a=e.target.closest('.p-sb .pf-a'); if(!a||e.target.closest('.pf-x')) return; act('pBackPick',{}); }); } /* filters bottom, targets: tap a player to edit the squad */
@@ -6812,9 +6834,9 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
             case 'mTab':S.bsTab=d.tb;break;
       case 'mBsExp':S.bsExp=!S.bsExp;break;
       case 'mStk':S.stake=d.v==='max'?'100':String((+S.stake||0)+(+d.v));break;
-      case 'fabClearBs':S.targets=[];S.slip=false;S.modal=null;break;
+      case 'fabClearBs':S.targets=[];S.slip=false;S.modal=null;if(C3()){S.pcont=false;S.step='squad';S.psel=[...S.squad];S.vEdit=false;S._bsSnap=null;S._edFrom=null;S._wdir='b';}break;
       case 'mLegRm':{const ix=+d.i, sm=SAMEL().length; if(ix<sm) S.sels.splice(ix,1); else S.other=false; S.bsTab=null; break;}
-      case 'mSbRm':S.targets=[];S.slip=false;S.modal=null;break;
+      case 'mSbRm':S.targets=[];S.slip=false;S.modal=null;if(C3()){S.pcont=false;S.step='squad';S.psel=[...S.squad];S.vEdit=false;S._bsSnap=null;S._edFrom=null;S._wdir='b';}break;
       case 'bsSqTog':S.bsSq=!S.bsSq;S.bsAnim=false;break;
       case 'mBsEdit':if(V&&!W&&(X||v==='v')&&S.slip&&!S.vEdit){bsClose(()=>act('vkEdit',{}));return;} /* 19 Nov: List / Cards: Edit Squad in the betslip = Edit your squad */
       case 'mBsEdit':bsClose(()=>{S.done=false;S.placed=false;S.page=null;S.sheet=false;S.adding=false;S.q='';S.step='squad'; /* same as 'edit': back to the first step of the flow */
