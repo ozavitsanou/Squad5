@@ -6545,6 +6545,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
     const ae=document.activeElement, typing=ae&&fab.contains(ae)&&ae.matches('input');
     if(show){ if(!typing) fab.innerHTML=LVT(fabHTML()); else {const tt=fab.querySelector('.h-tt'); if(tt) tt.outerHTML=fabHTML().match(/<div class="h-tt">[\s\S]*?<\/div>/)[0]; const o=fab.querySelector('.h-odds b'); if(o) o.textContent=fo(total());}
       if(!fabOn){fab.classList.remove('min'); fab.classList.add('enter'); setTimeout(()=>fab.classList.remove('enter'),400);} }
+    { const em=!!(C3()&&S.vEdit&&show); if(em){ fab.classList.add('min'); fab._edMin=true; } else if(fab._edMin){ fab._edMin=false; fab.classList.remove('min'); } } /* 2 Dec · Cards - Targets: in edit mode the betslip stays in its one-line version */
     document.getElementById('phone').classList.toggle('v-qbs',!!(V&&!W&&window.__sbBot&&act&&show&&sbOn&&S.slip&&S.pcont&&!S._vadd)); /* squad bottom: the betslip bar only after Add to betslip */ {const ph_=document.getElementById('phone'), mq_=()=>{ if(ph_.classList.contains('v-qbs')&&fab.offsetHeight) ph_.style.setProperty('--qbs-h',fab.offsetHeight+'px'); }; mq_(); setTimeout(mq_,0); setTimeout(mq_,450);} /* filters bottom, targets step: the quick betslip drawer replaces the dock (Figma 6679-90549) */
     fab.hidden=!show; fabOn=show; if(scr) scr.classList.toggle('has-fab',show); document.getElementById('phone').classList.toggle('fab-on',show);
   }
@@ -6887,7 +6888,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
   root.addEventListener('input',e=>{const i=e.target;if(!i.matches('.d-search input, .d-search-in'))return;S.q=i.value;const pos=i.selectionStart;render();const n=root.querySelector('.d-search input, .d-search-in');if(n){n.focus({preventScroll:true});try{n.setSelectionRange(pos,pos)}catch(_){}}});
   host.addEventListener('input',e=>{const i=e.target;if(i.matches('.bs-sysin')){S.sysStk[i.dataset.k]=i.value; const c=sysCalc(S.sysStk), b=host.querySelector('.bs-bet'); if(b){b.querySelector('b').textContent='BET NOW '+eur(c.stake); b.querySelector('.bs-pw').textContent='Potential winnings '+eur(c.win);} return;} if(i.matches('.bs-in input')){S.stake=i.value.replace(',','.').replace(/[^0-9.]/g,'');return;}if(!i.matches('.d-search input, .d-search-in'))return;S.q=i.value;render();});
   document.addEventListener('screenchange',()=>{if(S.sheet){S.sheet=false;render();} if(H||M) setTimeout(updFab,0);});
-  if((H||M)&&sc){let last=0; sc.addEventListener('scroll',()=>{const y=sc.scrollTop, d=y-last; if(Math.abs(d)>4&&fabOn){fab.classList.toggle('min',d>0 && y>40);} last=y;},{passive:true});}
+  if((H||M)&&sc){let last=0; sc.addEventListener('scroll',()=>{const y=sc.scrollTop, d=y-last; if(Math.abs(d)>4&&fabOn){fab.classList.toggle('min',!!fab._edMin||(d>0 && y>40));} last=y;},{passive:true});}
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet){S.sheet=false;render();}});
   render();
   return {S,render,go:a=>{const b=document.createElement('button'); b.dataset.act=a; onClick({target:b,preventDefault(){},stopPropagation(){}});}}; /* 2 Dec: lets the page run a control action, used to show the onboarding by default */
