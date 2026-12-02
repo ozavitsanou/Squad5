@@ -4084,6 +4084,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #phone.v-c3 #squad-v .c2 .c2-ct:has(.c2-na){align-items:center;justify-content:center;text-align:center}
 #phone.v-c3 .m-bs .sbs.sbs>.sbs-e.c3-ped.c3-ped{align-items:center;justify-content:center;text-align:center;line-height:14px;padding-top:0;padding-bottom:0} /* the label is centred inside the pill; the pill stays where it was */
 #phone.v-c3 #squad-v .p-tl>.vx-lu.vx-lu.vx-lu{padding-top:4px;padding-bottom:4px} /* 2 Dec: 4px more above and below the Expected lineups / Substitutes badges */
+/* 2 Dec · Cards - Targets: edit mode buttons (Figma 7401-109412): glass group over the betslip, Exit outlined + Save neutral, betslip content at 50% */
+#phone.v-c3 .c3-eg.c3-eg{left:8px;right:8px;height:48px;padding:8px;gap:8px;align-items:center;border-radius:8px;background:var(--sem-color-overlay-gray-pale-medium,rgba(255,255,255,.4));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--sem-color-text-gray-emphasis,#151923);box-shadow:none;overflow:visible}
+#phone.v-c3 .c3-eg.c3-eg[hidden]{display:none}
+#phone.v-c3 .c3-eg.c3-eg>i{display:none}
+#phone.v-c3 .c3-eg.c3-eg>button{height:32px;min-width:26px;padding:6px 8px;box-sizing:border-box;border-radius:8px;font:750 14px/20px Ubuntu,var(--font-ui);text-transform:none;text-align:center}
+#phone.v-c3 .c3-eg.c3-eg>button[data-act="mVkCancel"]{border:1px solid var(--sem-color-border-gray-emphasis,#151923);background:rgba(255,255,255,.01);color:var(--sem-color-text-gray-emphasis,#151923)}
+#phone.v-c3 .c3-eg.c3-eg>button:not([data-act="mVkCancel"]){border:0;background:var(--sem-color-bg-gray-emphasis-default,#151923);color:var(--sem-color-text-gray-inverted,#fff)}
+#phone.v-c3.c3-edd .k-fab .h-body>*{opacity:.5}
+#phone.v-c3.lv .c3-eg.c3-eg{background:rgba(21,25,35,.4);color:#f5f7fa}
+#phone.v-c3.lv .c3-eg.c3-eg>button[data-act="mVkCancel"]{border-color:#f5f7fa;color:#f5f7fa}
+#phone.v-c3.lv .c3-eg.c3-eg>button:not([data-act="mVkCancel"]){background:#f5f7fa;color:#151923}
+/* 2 Dec · Cards - Targets: Continue to targets sits on the same glass background as the edit buttons */
+#phone.v-c3 #squad-v .c2-go.c2-go{width:calc(100% - 16px);height:48px;margin:4px 8px -32px;bottom:-16px;padding:8px 16px;background:var(--sem-color-overlay-gray-pale-medium,rgba(255,255,255,.4));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:none}
+#phone.v-c3 #squad-v .c2-go.c2-go::before{content:"";position:absolute;inset:8px;z-index:-1;border-radius:8px;background:var(--sem-color-bg-gray-emphasis-default,#151923);box-shadow:0 4px 12px rgba(21,25,35,.18)}
+#phone.v-c3.lv #squad-v .c2-go.c2-go{background:rgba(21,25,35,.4)}
+#phone.v-c3.lv #squad-v .c2-go.c2-go::before{background:#f5f7fa;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+/* 2 Dec · Cards - Targets: − / + grow a little and settle back when pressed */
+@keyframes c3Pop{0%{scale:1}35%{scale:1.16}70%{scale:.95}100%{scale:1}}
+#phone.v-c3 #squad-v .c3-b.c3-bpop{animation:c3Pop .28s cubic-bezier(.3,.7,.3,1) both}
+@media (prefers-reduced-motion: reduce){#phone.v-c3 #squad-v .c3-b.c3-bpop{animation:none}}
 @keyframes sqUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes sqNum{0%{opacity:0;transform:translateY(12px) scale(1)}55%{opacity:1;transform:translateY(0) scale(1.45)}100%{opacity:1;transform:translateY(0) scale(1.15)}}
 @keyframes sqSq{0%{opacity:1;transform:scaleX(1)}70%{opacity:.85}100%{opacity:0;transform:scaleX(.14);filter:blur(2px)}}
@@ -6486,7 +6506,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
     fab.addEventListener('click',e=>{const el=e.target.closest('[data-act]'); if(!el) return;
       if(/^m[A-Z]/.test(el.dataset.act)||el.dataset.act==='slip'||el.dataset.act==='pBackPick'||el.dataset.act==='pCont'){act(el.dataset.act,el.dataset);return;}
       if(el.dataset.act==='fabClear'&&M&&S._single){S.sels=[];render();return;}
-      if(el.dataset.act==='fabClear'){S.targets=[];if(M){S.slip=false;S.combo=false;}render();}
+      if(el.dataset.act==='fabClear'){S.targets=[];if(M){S.slip=false;S.combo=false;}if(C3()){S.pcont=false;S.step='squad';S.psel=[...S.squad];S.vEdit=false;S._bsSnap=null;S._edFrom=null;S._wdir='b';} /* 2 Dec · Cards - Targets: deleting the betslip lands on the first step */render();}
       else if(el.dataset.act==='fabEdit'){const i=fab.querySelector('.h-stk input'); i&&i.focus(); i&&i.select();}
       else if(el.dataset.act==='fabBet'){ if(!(+S.stake>0)) return; if(M){ if(S._single){S.modal={t:'rc1'};S.bsAnim=true;render();return;} mPlace();return;} S.placed=true; S.done=true; render(); bumpSlip('Your bet was placed'); }
       else if(el.dataset.act==='fabMax'){fab.classList.remove('min');}
@@ -6532,7 +6552,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
       <button class="h-bet" data-act="fabBet"><b>BET NOW</b><span class="h-pw2">Potential winnings ${eur((+S.stake||0)*mTot())}</span></button></div></div>`}`;
   }
   const frz=f=>{ if(!(S.vEdit&&S._bsSnap)) return f(); const a=S.squad,b=S.targets; S.squad=S._bsSnap.squad; S.targets=S._bsSnap.targets; try{ return f(); } finally { S.squad=a; S.targets=b; } }; /* 18 Nov: while editing, the betslip bar and sheet show what is in the betslip until Update your squad */
-  function edPos(){ if(!edGo) return; const ph=document.getElementById('phone'); if(fab&&!fab.hidden&&fab.offsetHeight){ edGo.style.top=Math.round(fab.offsetTop+(fab.offsetHeight-40)/2)+'px'; edGo.style.bottom='auto'; } else { edGo.style.top='auto'; edGo.style.bottom='76px'; } }
+  function edPos(){ if(!edGo) return; const ph=document.getElementById('phone'); if(fab&&!fab.hidden&&fab.offsetHeight){ edGo.style.top=Math.round(fab.offsetTop+(C3()?6:(fab.offsetHeight-40)/2))+'px'; edGo.style.bottom='auto'; } else { edGo.style.top='auto'; edGo.style.bottom='76px'; } }
   function updFab(){ return frz(updFab0); }
   function updFab0(){
     if(!fab) return;
@@ -6550,6 +6570,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
     document.getElementById('phone').classList.toggle('v-qbs',!!(V&&!W&&window.__sbBot&&act&&show&&sbOn&&S.slip&&S.pcont&&!S._vadd)); /* squad bottom: the betslip bar only after Add to betslip */ {const ph_=document.getElementById('phone'), mq_=()=>{ if(ph_.classList.contains('v-qbs')&&fab.offsetHeight) ph_.style.setProperty('--qbs-h',fab.offsetHeight+'px'); }; mq_(); setTimeout(mq_,0); setTimeout(mq_,450);} /* filters bottom, targets step: the quick betslip drawer replaces the dock (Figma 6679-90549) */
     fab.hidden=!show; fabOn=show; if(scr) scr.classList.toggle('has-fab',show); document.getElementById('phone').classList.toggle('fab-on',show);
   }
+  if(v==='v') root.addEventListener('click',e=>{ const bt=e.target.closest&&e.target.closest('.c3-b[data-id]'); if(!bt||!C3()) return; const id=bt.dataset.id, dd=bt.dataset.d; setTimeout(()=>{ const nb=root.querySelector('.c3-b[data-id="'+id+'"][data-d="'+dd+'"]'); if(!nb) return; nb.classList.remove('c3-bpop'); void nb.offsetWidth; nb.classList.add('c3-bpop'); setTimeout(()=>nb.classList.remove('c3-bpop'),320); },0); },true); /* 2 Dec · Cards - Targets: press feedback on − / + (the tile re-renders, so the new button plays it) */
   if(v==='v') document.addEventListener('screenchange',()=>setTimeout(()=>{ const sc2=root.closest('.screen'); if(sc2&&sc2.classList.contains('active')&&(!sc2.classList.contains('x-tabmode')||!!sc2.querySelector('.p-tl.v-car')!==CAR()||!!sc2.querySelector('.p-t.c2')!==C2())){ render(); } },0));
   if(V&&!W) document.addEventListener('sbpos',()=>{ const sc2=root.closest('.screen'); if(sc2&&sc2.classList.contains('active')) render(); else if(fab) updFab(); });
   if(V&&!W){ const sc2=root.closest('.screen'); sc2&&sc2.addEventListener('click',e=>{ if(!window.__sbBot||!S.pcont) return; const a=e.target.closest('.p-sb .pf-a'); if(!a||e.target.closest('.pf-x')) return; act('pBackPick',{}); }); } /* filters bottom, targets: tap a player to edit the squad */
@@ -6813,9 +6834,9 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
             case 'mTab':S.bsTab=d.tb;break;
       case 'mBsExp':S.bsExp=!S.bsExp;break;
       case 'mStk':S.stake=d.v==='max'?'100':String((+S.stake||0)+(+d.v));break;
-      case 'fabClearBs':S.targets=[];S.slip=false;S.modal=null;break;
+      case 'fabClearBs':S.targets=[];S.slip=false;S.modal=null;if(C3()){S.pcont=false;S.step='squad';S.psel=[...S.squad];S.vEdit=false;S._bsSnap=null;S._edFrom=null;S._wdir='b';}break;
       case 'mLegRm':{const ix=+d.i, sm=SAMEL().length; if(ix<sm) S.sels.splice(ix,1); else S.other=false; S.bsTab=null; break;}
-      case 'mSbRm':S.targets=[];S.slip=false;S.modal=null;break;
+      case 'mSbRm':S.targets=[];S.slip=false;S.modal=null;if(C3()){S.pcont=false;S.step='squad';S.psel=[...S.squad];S.vEdit=false;S._bsSnap=null;S._edFrom=null;S._wdir='b';}break;
       case 'bsSqTog':S.bsSq=!S.bsSq;S.bsAnim=false;break;
       case 'mBsEdit':if(V&&!W&&(X||v==='v')&&S.slip&&!S.vEdit){bsClose(()=>act('vkEdit',{}));return;} /* 19 Nov: List / Cards: Edit Squad in the betslip = Edit your squad */
       case 'mBsEdit':bsClose(()=>{S.done=false;S.placed=false;S.page=null;S.sheet=false;S.adding=false;S.q='';S.step='squad'; /* same as 'edit': back to the first step of the flow */
