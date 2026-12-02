@@ -4056,6 +4056,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #phone.v-c3 #squad-v .c3-tip.c3-tip{animation:c3TipIn .2s ease-out calc(var(--tp0,0s) + 3.9s) both,c3TipV .01s linear calc(var(--tp0,0s) + 3.9s) both} /* 2 Dec: the tooltip shows 3s after the step 2 title has finished rising (title ends at about .9s) */
 @keyframes c3TipV{from{visibility:hidden}to{visibility:visible}}
 @media (prefers-reduced-motion:reduce){#phone.v-c3 #squad-v .c3-tip.c3-tip{animation:none}}
+/* 2 Dec · Cards - Targets: scrolling down hides the squad summary (both steps); scrolling up brings it back together with the Markets / Stats / Social row */
+#phone.v-c3 #squad-v{--pt:0px}
+#phone.v-c3 #squad-v.sb-up{--pt:var(--pt-h,44px)}
+#phone.v-c3 #squad-v .p-pg>.p-sb.p-sb{top:var(--pt)!important;clip-path:inset(-24px -24px -24px -24px round 12px);transition:clip-path .25s ease,top .22s ease}
+#phone.v-c3 #squad-v .p-pg>.p-sb.p-sb .pf-bar :is(.u-top,.vk-hd,.vx-sth){transition:opacity .2s ease}
+#phone.v-c3 #squad-v .p-pg>.p-sb.p-sb .pf-bar .pf-sr{transition:transform .25s ease}
+#phone.v-c3 #squad-v .p-pg>.vk-hdw.vk-hdw{top:var(--pt)!important;transition:top .22s ease}
+#phone.v-c3 #squad-v .p-pg>.p-sb.vk-ns.vk-ns.vk-ns{position:sticky!important;top:calc(48px + var(--pt))!important;z-index:6}
+#phone.v-c3 #squad-v .p-pg>.p-so.p-so{top:calc(var(--psb-h,0px) + var(--pt))!important;transition:top .22s ease}
+#phone.v-c3 #squad-v.sb-dn .p-pg>.p-sb.p-sb:not(.vk-ns){clip-path:inset(0 0 var(--sb-sh,26px) 0 round 12px)}
+#phone.v-c3 #squad-v.sb-dn .p-pg>.p-sb.vk-ns.vk-ns{clip-path:inset(0 0 var(--sb-sh,26px) 0 round 0 0 12px 12px)}
+#phone.v-c3 #squad-v.sb-dn .p-pg>.p-sb.p-sb .pf-bar :is(.u-top,.vk-hd,.vx-sth){opacity:0!important}
+#phone.v-c3 #squad-v.sb-dn .p-pg>.p-sb.p-sb .pf-bar .pf-sr{transform:translateY(calc(var(--sb-sh,26px)*-1))} /* the title or hint goes; the avatars stay, moved up under the tabs */
+#phone.v-c3 #squad-v.sb-dn .p-pg>.p-so.p-so{top:calc(var(--psb-h,0px) - var(--sb-sh,26px) + var(--pt))!important}
+#phone.v-c3 #squad-v.sb-up>.k-ptabs{position:sticky;top:0;z-index:9;background:#eff2fa;animation:sbPt .22s ease both}
+@keyframes sbPt{from{transform:translateY(-100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){#phone.v-c3 #squad-v .p-pg>.p-sb.p-sb,#phone.v-c3 #squad-v .p-pg>.vk-hdw.vk-hdw,#phone.v-c3 #squad-v .p-pg>.p-so.p-so{transition:none}#phone.v-c3 #squad-v.sb-up>.k-ptabs{animation:none}}
 @keyframes sqUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes sqNum{0%{opacity:0;transform:translateY(12px) scale(1)}55%{opacity:1;transform:translateY(0) scale(1.45)}100%{opacity:1;transform:translateY(0) scale(1.15)}}
 @keyframes sqSq{0%{opacity:1;transform:scaleX(1)}70%{opacity:.85}100%{opacity:0;transform:scaleX(.14);filter:blur(2px)}}
@@ -6675,7 +6692,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
       case 'mVkGoEdit':{const f=()=>{ if(S.pcont) S.psel=[...S.squad]; S.pcont=false; S.step='squad'; S.sheet=false; S._wdir='b'; render(); if(sc){let sm=sc.querySelector('.sec-menu');if(sm&&!sm.offsetHeight)sm=sc.querySelector('.p-pg')||sm;sc.scrollTop=0;if(sm)sc.scrollTop=Math.min(sc.scrollHeight-sc.clientHeight,sm.offsetTop);} }; if(S.modal&&S.modal.t==='slip'){bsClose(f);return;} f(); return;} /* 18 Nov: tap the squad in the betslip while editing = back to the first edit step */
       case 'mVkCancel':{const f=()=>{const b=S._bsSnap; if(b){S.squad=[...b.squad];S.targets=b.targets.map(t=>({...t}));} S.psel=[...S.squad];S.vEdit=false;S._bsSnap=null;S.vLock=true;S.slip=true;S.pcont=true;S.step='goals';S.sheet=false;S._wdir='f'; render(); if(sc){let sm=sc.querySelector('.sec-menu');if(sm&&!sm.offsetHeight)sm=sc.querySelector('.p-pg')||sm;sc.scrollTop=0;if(sm)sc.scrollTop=Math.min(sc.scrollHeight-sc.clientHeight,sm.offsetTop);} mToast('Edit cancelled. Your previous squad is back');}; if(S.modal&&S.modal.t==='slip'){bsClose(f);return;} f(); return;} /* 18 Nov: cancel the edit from the betslip, back to the squad in the betslip */
       case 'vkEdit':{S._bsSnap={squad:[...S.squad],targets:S.targets.map(t=>({...t}))};S.vEdit=true;S.vLock=false;S._wdir='b';S.pcont=false;S.psel=[...S.squad];S.sheet=false;S.step='squad';render();if(sc){let sm=sc.querySelector('.sec-menu');if(sm&&!sm.offsetHeight)sm=sc.querySelector('.p-pg')||sm;sc.scrollTop=0;if(sm)sc.scrollTop=Math.min(sc.scrollHeight-sc.clientHeight,sm.offsetTop);}return;} /* tabs pinned to the top. 18 Nov: Edit on the added summary = same as Edit Squad in the betslip, back to the players with the avatar summary */
-      case 'pBackPick':{const y=sc?sc.scrollTop:0;S._wdir='b';S.pcont=false;S.psel=[...S.squad];S.sheet=false;render();if(sc&&(!V||!W))sc.scrollTop=(X||v==='v')?(S._pkY!=null?S._pkY:y):0;return;}
+      case 'pBackPick':{const y=sc?sc.scrollTop:0;S._wdir='b';S.pcont=false;S.psel=[...S.squad];S.sheet=false;render();if(sc&&(!V||!W))sc.scrollTop=C3()?y:(X||v==='v')?(S._pkY!=null?S._pkY:y):0;return;}
       case 'pCont':{const a=S.psel||[]; if(a.length<MIN) return;
         if((X||v==='v')&&!d.force){ const naP=vNaList(a); if(naP.length){ S.modal={t:'naGate',ids:naP.map(x=>x.p.id)}; render(); return; } } /* List / Cards: warn before targets when a player can't count towards some of them */
         if(X||v==='v'){ S.naHi=null; vNaHi(); if(S.modal&&S.modal.t==='naGate') S.modal=null; } const y=sc?sc.scrollTop:0; if(X) S._pkY=y; S._wdir='f'; S.squad=[...a]; S.targets=S.targets||[]; S.step='goals'; S.pcont=true; S.done=false; if(!S.vEdit) S.slip=false; S.adding=false; render(); if(sc&&(!V||!W)){ if(window.__sbBot&&V){ /* filters bottom: Targets starts at the top of the list (the tab stays stuck if it was) */ const sm=sc.querySelector('.sec-menu'); sc.scrollTop=sm?Math.min(y,sm.offsetTop):0; } else if(X||v==='v'){ /* 27 Nov: Targets opens at its top with the tab still pinned (if you were scrolled past the pin point); otherwise keep the place */ sc.scrollTop=y; const pg=sc.querySelector('.p-pg'); if(pg){ const k=pg.getBoundingClientRect().height/(pg.offsetHeight||1)||1, top=sc.scrollTop+(pg.getBoundingClientRect().top-sc.getBoundingClientRect().top)/k; sc.scrollTop=Math.min(y,Math.max(0,top)); } } else sc.scrollTop=0; } return;} /* List / Cards: keep the place so the tab stays pinned */
@@ -7254,6 +7271,17 @@ fit();
   addEventListener('resize',mfit); mq.addEventListener('change',mfit); document.addEventListener('screenchange',()=>setTimeout(mfit,0)); mfit(); setTimeout(mfit,0);
 })();
 </script>
+<script>/* 2 Dec · Cards - Targets: scroll direction drives the squad summary (hidden going down) and the Markets / Stats / Social row (shown going up) */
+(function(){const sc=document.getElementById('squad-v'), ph=document.getElementById('phone'); if(!sc||!ph) return; let last=sc.scrollTop, user=0;
+['wheel','touchmove','keydown'].forEach(t=>sc.addEventListener(t,()=>{user=Date.now();},{passive:true}));
+sc.addEventListener('scroll',()=>{const y=sc.scrollTop, d=y-last; if(Math.abs(d)<4) return; last=y;
+  const off=()=>sc.classList.remove('sb-dn','sb-up'); if(!ph.classList.contains('v-c3')) return off();
+  const pg=sc.querySelector('.p-pg'), pt=sc.querySelector(':scope>.k-ptabs'), bar=sc.querySelector('.p-pg>.p-sb .pf-bar'); if(!pg||!pg.offsetHeight||!bar) return off();
+  const A=pg.offsetTop; if(!sc.classList.contains('sb-up')) sc.__ptH=pt&&pt.offsetHeight?Math.max(0,A-pt.offsetTop):0; const ptH=sc.__ptH||0; sc.style.setProperty('--pt-h',ptH+'px');
+  if(!sc.classList.contains('sb-dn')){const sr=bar.querySelector('.pf-sr'); const ot=e=>{let t=0; while(e&&e!==sc){t+=e.offsetTop; e=e.offsetParent;} return t;}; sc.__sh=sr?Math.max(0,Math.round(ot(sr)-ot(bar)-8)):0;} const sh=sc.__sh||0; sc.style.setProperty('--sb-sh',sh+'px'); /* how far the avatars row moves up when the text above it hides */
+  if(Date.now()-user>1500||Math.abs(d)>200||y<=A-ptH) return off(); /* only a real scroll by the user, not a jump made by the prototype */
+  if(d>0){sc.classList.remove('sb-up'); sc.classList.toggle('sb-dn',sh>0&&y>A+sh);} else {sc.classList.remove('sb-dn'); sc.classList.toggle('sb-up',ptH>0);}
+},{passive:true});})();</script>
 <script>/* sticky filters: expose the squad card height as --psb-h on .p-pg */
 (function(){if(!window.ResizeObserver)return;const ro=new ResizeObserver(es=>{for(const e of es){const pg=e.target.parentElement;if(pg)pg.style.setProperty('--psb-h',e.target.offsetHeight+'px')}});
 const scan=()=>document.querySelectorAll('#squad-x .p-pg>.p-sb,#squad-v .p-pg>.p-sb').forEach(el=>{if(!el.__ro){el.__ro=1;ro.observe(el)}});
