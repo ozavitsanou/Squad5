@@ -4107,7 +4107,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes c3Pop{0%{scale:1}35%{scale:1.16}70%{scale:.95}100%{scale:1}}
 #phone.v-c3 #squad-v .c3-b.c3-bpop{animation:c3Pop .28s cubic-bezier(.3,.7,.3,1) both}
 @media (prefers-reduced-motion: reduce){#phone.v-c3 #squad-v .c3-b.c3-bpop{animation:none}}
-#phone.v-c3 #squad-v .c2-go.c2-go{height:62px;width:100%;margin-left:0;margin-right:0;border-radius:0;margin-bottom:-46px;padding:16px 20px;flex-direction:column;gap:0;color:var(--sem-color-text-gray-inverted,#fff)}
+#phone.v-c3 #squad-v .c2-go.c2-go{height:74px;width:100%;margin-left:0;margin-right:0;border-radius:0;margin-bottom:-58px;padding:16px 20px 20px;flex-direction:column;gap:0;color:var(--sem-color-text-gray-inverted,#fff)}
 #phone.v-c3 #squad-v .c2-go.c2-go::before{border-radius:8px}
 #phone.v-c3 #squad-v .c2-go.c2-go>small{font:450 13px/18px Ubuntu,var(--font-ui);text-transform:none}
 #phone.v-c3 #squad-v .c2-go.c2-go>span{font:750 14px/20px Ubuntu,var(--font-ui);text-transform:none;white-space:nowrap}
@@ -4119,6 +4119,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #phone.v-c3 .c3-eg.c3-eg{height:56px}
 #phone.v-c3 .c3-eg.c3-eg>button{height:40px}
 #phone.v-c3 #squad-v .vk-pc .vk-sq>.c2-ted.c2-ted{height:auto;padding:4px 8px;border-radius:6px;border:1px solid var(--sem-color-border-gray-bold,#a9b9d1);background:var(--sem-color-bg-gray-pale-default,#fff);font:750 12px/16px Ubuntu,var(--font-ui);color:var(--sem-color-text-gray-emphasis,#151923);text-align:center}
+#phone.v-c3 #squad-v .c2-go.c2-go>.c3-gp.c3-gp::after{width:var(--gp,60%);animation:none!important;transition:width .35s cubic-bezier(.3,.7,.3,1)}
 @keyframes c3GoLine{from{width:0}to{width:50%}}
 #phone.v-c3 #squad-v .c2-go.c2-go:not(.c3-gst)>.c3-gp::after{animation:c3GoLine .8s cubic-bezier(.3,.7,.3,1) .2s both}
 @media (prefers-reduced-motion: reduce){#phone.v-c3 #squad-v .c2-go.c2-go>.c3-gp::after{animation:none!important}}
@@ -6271,6 +6272,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
 
     const it=root.querySelector('.p-it'); if(it) it.hidden=!!sel.length;
     const sb=bar.closest('.p-sb'), sbHide=!sel.length&&!(V&&!W); if(sb&&sb.classList.contains('p-hide')!==sbHide){ sb.classList.toggle('p-hide',sbHide); sb.classList.toggle('p-sbin',!sbHide); }
+    { const gb=C3()&&root.querySelector('.c2-go'), gs=gb&&gb.querySelector('small'), gp=gb&&gb.querySelector('.c3-gp'); if(gs) gs.textContent=`${sel.length} of ${MAX} players added`; if(gp) gp.style.setProperty('--gp',Math.round(sel.length/MAX*100)+'%'); }
     const pk=root.querySelector('.u-pk'); if(pk){ if(V){ pk.innerHTML=`My squad<span class="v-bd">${(v==='v'||X)?`${sel.length}/${MAX}`:`${sel.length} of ${MAX}`}</span>`; const fb=root.querySelector('.pf-bar'); if(fb) fb.classList.toggle('v-z',(v==='v'||X)&&!sel.length); } else pk.textContent=`Picks  (${sel.length}/${MAX})`; }
     {const pi=root.querySelector('div.p-in'); if(pi) pi.hidden=!!sel.length;}
     const cta=root.querySelector(FB?'.p-sb .pf-sr .pf-cta':'.p-sb .p-cta'); cta.disabled=sel.length<MIN; cta.classList.toggle('on',sel.length>=MIN); { const tg=root.querySelector('.p-sb .u-top .v-stg'); if(tg) tg.disabled=sel.length<MIN; }
@@ -6316,7 +6318,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
       <div class="vc-st" role="group" aria-label="Stat">${pStatsF().map(([id,l])=>`<button data-act="pStat" data-s="${id}" aria-pressed="${st===id}">${l}</button>`).join('')}</div></div>${VK_NOTE}`
       :`<div class="p-so" role="group" aria-label="Filters">${(v==='v'||X)&&window.__sw&&!C2()?`<span class="vk-sw" role="group" aria-label="Show stats or odds">${[['stats','Stats',true],['odds','Odds',false]].map(([k,l,a])=>`<button type="button" data-act="mSw" data-v="${k}" aria-pressed="${!!window.__avg===a}">${l}</button>`).join('')}</span>`:''}${DD?[['villa','logoHome'],['juve','logoAway']].map(([t,logo])=>`<button class="p-tf" data-act="pTeam" data-t="${t}" aria-pressed="${S.pteam===t}" aria-label="${TEAMS[t].name}">${KI(logo,16,16,'png')}</button>`).join('')+'<i class="p-sp" aria-hidden="true"></i>':''}${pStatsF().map(([id,l])=>`<button data-act="pStat" data-s="${id}" aria-pressed="${st===id}">${l}</button>`).join('')}</div>
       <div class="p-tl">${(v==='v'||X)?vkNoteIn(pTiles(),st):pTiles()}</div>`))}
-      ${C2()&&!S.pcont?(C3()&&EDW()&&S.vEdit?'':`<button type="button" class="c2-go${C3()&&((g)=>g&&g.offsetHeight)(document.querySelector('#phone .c2-go'))?' c3-gst':''}" data-act="pCont">${C3()?'<span>Continue</span><small>Step 1 of 2</small>':'Continue to targets'}</button>`):''}
+      ${C2()&&!S.pcont?(C3()&&EDW()&&S.vEdit?'':`<button type="button" class="c2-go${C3()&&((g)=>g&&g.offsetHeight)(document.querySelector('#phone .c2-go'))?' c3-gst':''}" data-act="pCont">${C3()?((n)=>`<span>Continue</span><small>${n} of ${MAX} players added</small><i class="c3-gp" aria-hidden="true" style="--gp:${Math.round(n/MAX*100)}%"></i>`)((S.psel||[]).length):'Continue to targets'}</button>`):''}
     </div>`;
   };
   /* ---- 4 · 3D pitch page: pitch on top (players stand upright on it), pick from the cards below, targets follow in the same page ---- */
