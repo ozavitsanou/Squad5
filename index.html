@@ -4056,7 +4056,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #phone.v-c3.lv #squad-v .pf-av .vx-ph.vx-ph.sq-d{--sqc:#cfd9ed}
 #phone.v-c3 #squad-v .pf-bar:has(.sq-in)>.vx-sth{animation:sqHint .45s ease both;animation-delay:calc(var(--sq0,0s) + 3.35s)}
 #phone.v-c3 #squad-v .vk-pc .vk-hd b .tt-w{font-style:normal;display:inline-block;animation:sqUp .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--tt0,0s) + var(--w)*.12s + .12s)}
-#phone.v-c3 #squad-v .c3-tip.c3-tip{animation:c3TipIn .2s ease-out calc(var(--tp0,0s) + 3.9s) both,c3TipV .01s linear calc(var(--tp0,0s) + 3.9s) both} /* 2 Dec: the tooltip shows 3s after the step 2 title has finished rising (title ends at about .9s) */
+#phone.v-c3 #squad-v .c3-tip.c3-tip{animation:c3TipIn .2s ease-out var(--tp0,0s) both,c3TipV .01s linear var(--tp0,0s) both} /* 7 Dec: shows right away */ /* 2 Dec: the tooltip shows 3s after the step 2 title has finished rising (title ends at about .9s) */
 @keyframes c3TipV{from{visibility:hidden}to{visibility:visible}}
 @media (prefers-reduced-motion:reduce){#phone.v-c3 #squad-v .c3-tip.c3-tip{animation:none}}
 /* 2 Dec · Cards - Targets: scrolling down hides the squad summary (both steps); scrolling up brings it back together with the Markets / Stats / Social row */
@@ -4107,13 +4107,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes c3Pop{0%{scale:1}35%{scale:1.16}70%{scale:.95}100%{scale:1}}
 #phone.v-c3 #squad-v .c3-b.c3-bpop{animation:c3Pop .28s cubic-bezier(.3,.7,.3,1) both}
 @media (prefers-reduced-motion: reduce){#phone.v-c3 #squad-v .c3-b.c3-bpop{animation:none}}
-#phone.v-c3 #squad-v .c2-go.c2-go{height:70px;width:100%;margin-left:0;margin-right:0;border-radius:0;margin-bottom:-54px;padding:16px 20px;flex-direction:column;gap:0;color:var(--sem-color-text-gray-inverted,#fff)}
-#phone.v-c3 #squad-v .c2-go.c2-go::before{border-radius:20px;background:linear-gradient(to bottom,rgba(255,255,255,.26),rgba(255,255,255,0)) top/100% 27px no-repeat,var(--sem-color-overlay-gray-inverted-bold,rgba(9,13,21,.9))}
+#phone.v-c3 #squad-v .c2-go.c2-go{height:60px;width:100%;margin-left:0;margin-right:0;border-radius:0;margin-bottom:-44px;padding:14px 20px;flex-direction:column;gap:2px;color:var(--sem-color-text-gray-inverted,#fff)}
+#phone.v-c3 #squad-v .c2-go.c2-go::before{border-radius:10px;background:var(--sem-color-bg-gray-emphasis-default,#151923)} /* 7 Dec: Figma 7544-173317 */
 #phone.v-c3 #squad-v .c2-go.c2-go:not(.c3-gst){animation:c3GoUp .4s cubic-bezier(.22,1,.36,1) both}
 @keyframes c3GoUp{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){#phone.v-c3 #squad-v .c2-go.c2-go{animation:none!important}}
-#phone.v-c3 #squad-v .c2-go.c2-go>small{font:450 13px/18px Ubuntu,var(--font-ui);text-transform:none}
-#phone.v-c3 #squad-v .c2-go.c2-go>span{font:750 14px/20px Ubuntu,var(--font-ui);text-transform:none;white-space:nowrap}
+#phone.v-c3 #squad-v .c2-go.c2-go>small{font:450 11px/14px 'Ubuntu Sans',Ubuntu,var(--font-ui);text-transform:none}
+#phone.v-c3 #squad-v .c2-go.c2-go>span{font:700 12px/16px Ubuntu,var(--font-ui);text-transform:none;white-space:nowrap}
 #phone.v-c3 #squad-v .c2-go.c2-go>.c3-gp{position:absolute;inset:8px;border-radius:8px;overflow:hidden;pointer-events:none}
 #phone.v-c3 #squad-v .c2-go.c2-go>.c3-gp::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:3px;background:var(--sem-color-overlay-gray-pale-low,rgba(255,255,255,.15))}
 #phone.v-c3 #squad-v .c2-go.c2-go>.c3-gp::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:50%;border-radius:15px;background:linear-gradient(90deg,var(--sem-color-overlay-gray-inverted-medium,rgba(9,13,21,.3)),var(--sem-color-fg-primary-bold,#ff3c00))}
@@ -4140,7 +4140,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #phone .ob-st>i{position:relative;width:64px;height:4px;border-radius:5px;overflow:hidden;background:var(--sem-color-overlay-absolute-black-low,rgba(9,13,21,.2))}
 #phone .ob-st>i>u{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:5px;background:var(--sem-color-overlay-absolute-black-medium,rgba(9,13,21,.5))}
 #phone .ob-st>i.dn>u{width:100%}
-#phone .ob-st>i.cu>u{animation:obFill 3.4s linear both}
+#phone .ob-st>i.cu>u{animation:obFill 2.6s linear both}
 @keyframes obFill{from{width:0}to{width:100%}}
 #phone .ob-sh .ob-tx.ob-tx{margin:0;padding:0;font-family:'Ubuntu Sans',var(--font-ui);font-size:14px;font-style:normal;font-weight:450;line-height:20px;font-variation-settings:"wdth" 100;letter-spacing:0;color:var(--sem-color-text-gray-emphasis,#151923)}
 #phone .ob-sh .ob-tx.ob-tx{min-height:40px}
@@ -4168,8 +4168,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #phone .ob-sp.ob-pl{padding-top:2px}
 #phone .ob-sw{position:relative;width:46px;height:56px}
 #phone .ob-sw>.ob-sp{position:absolute;left:0;top:0}
-#phone .ob-sw>.ob-po{animation:obOut 4.4s ease infinite}
-#phone .ob-sw>.ob-pi{animation:obPop 4.4s ease infinite}
+#phone .ob-sw>.ob-po{animation:obOut 3.4s ease infinite}
+#phone .ob-sw>.ob-pi{animation:obPop 3.4s ease infinite}
 #phone .ob-cg{align-self:stretch;display:flex;flex-direction:column;gap:8px}
 #phone .ob-cg>div{display:flex;gap:8px}
 #phone .ob-pc{--ob-b:var(--sem-color-border-gray-subtle,#c2cee5);position:relative;flex:1 1 0;min-width:0;height:92px;box-sizing:border-box;border-radius:12px;border:1px solid var(--ob-b);overflow:hidden;background:linear-gradient(to bottom,var(--sem-color-bg-container-lowest-default,#fff),var(--sem-color-bg-primary-soft,#ffcbbd))}
@@ -4179,7 +4179,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #phone .ob-pb{position:absolute;left:-1px;right:-1px;bottom:-1px;display:flex;flex-direction:column;gap:4px;padding:4px 8px;border-radius:12px;background:var(--sem-color-overlay-gray-pale-bold,rgba(255,255,255,.7));-webkit-backdrop-filter:blur(3.6px);backdrop-filter:blur(3.6px)}
 #phone .ob-r1{height:18px;display:flex;align-items:center;justify-content:space-between}
 #phone .ob-r2{height:20px;display:flex;align-items:center;gap:4px}
-#phone .ob-a{animation:obPick 4.4s ease infinite;z-index:1}
+#phone .ob-a{animation:obPick 3.4s ease infinite;z-index:1}
 #phone .ob-a.ob-d{animation-delay:.55s}
 #phone .ob-tt{--ob-b:var(--sem-color-border-container-low,#d1d9eb);position:relative;align-self:stretch;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:8px 12px;border-radius:12px;border:1px solid var(--ob-b);background:var(--sem-color-bg-container-lowest-default,#fff)}
 #phone .ob-tb{flex:1 1 0;min-width:0;height:58px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
@@ -4220,7 +4220,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #phone .ob-ft>button{flex:1 1 0;min-width:0;height:40px;padding:0 8px;border-radius:8px;border:1px solid transparent;background:transparent;font:700 16px/24px Ubuntu,var(--font-ui);color:var(--sem-color-text-gray-emphasis,#151923);cursor:pointer}
 #phone .ob-ft>.ob-nx{border-color:var(--sem-color-border-gray-emphasis,#151923)}
 #phone .ob-ft>.ob-bk:disabled{border-color:var(--sem-color-border-disabled,#dbe5f5);color:var(--sem-color-text-disabled,#60739f);cursor:default}
-#phone .ob-ch>.ob-j{transform-origin:50% 100%;animation:obJIn .45s cubic-bezier(.34,1.56,.64,1) calc(.45s + var(--jd,0s)) both,obJHop .5s ease-in-out calc(1.8s + var(--jd,0s)) 1}
+#phone .ob-ch>.ob-j{transform-origin:50% 100%;animation:obJIn .45s cubic-bezier(.34,1.56,.64,1) calc(.45s + var(--jd,0s)) both,obJHop .5s ease-in-out calc(1.2s + var(--jd,0s)) 1}
 #phone .ob-ch>.ob-j:nth-of-type(2){--jd:0.13s}
 #phone .ob-ch>.ob-j:nth-of-type(3){--jd:0.26s}
 #phone .ob-ch>.ob-j:nth-of-type(4){--jd:0.39s}
@@ -4228,7 +4228,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes obJIn{from{opacity:0;transform:translateY(8px) scale(.4)}to{opacity:1;transform:none}}
 @keyframes obJHop{0%,100%{transform:none}40%{transform:translateY(-5px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){#phone .ob-ch>.ob-j{animation:none}}
-#phone .ob-tt.ob-a .ob-ts>b{animation:obBtn 4.4s ease infinite}
+#phone .ob-tt.ob-a .ob-ts>b{animation:obBtn 3.4s ease infinite}
 #phone .ob-tt.ob-a.ob-d .ob-ts>b{animation-delay:.55s}
 @keyframes obBtn{0%,30%{background-color:#f7f9fc;border-color:#e2e8f8;color:#3a7824}38%,92%{background-color:#ff3c00;border-color:transparent;color:#fff}100%{background-color:#f7f9fc;border-color:#e2e8f8;color:#3a7824}}
 @media (prefers-reduced-motion:reduce){#phone .ob-tt.ob-a .ob-ts>b{animation:none;background:var(--sem-color-bg-primary-default,#ff3c00);border-color:transparent;color:#fff}}
@@ -4272,17 +4272,37 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #phone.v-c3 #squad-v .c3-r .c3-x.c3-x svg{width:10px;height:10px}
 #phone.v-c3.lv #squad-v .c3-r.on{border-color:#db3300}
 #phone.v-c3.lv #squad-v .c3-r.on .c3-v.c3-v{background:#ff3c00;border-color:#ff3c00;color:#fff}
+/* 7 Dec: selected target tile = Figma 7452-174302 */
+#phone.v-c3:not(.lv) #squad-v .c3-r.c3-r.c3-r.c3-r.on{padding:8px 12px;border-color:var(--sem-color-border-primary-bold,#ff3c00);background:var(--sem-color-bg-container-lowest-default,#fff);box-shadow:2px 2px 4px rgba(255,60,0,.2),-2px -2px 4px rgba(255,60,0,.2)}
+#phone.v-c3:not(.lv) #squad-v .c3-r.c3-r.on .c3-b.c3-b,#phone.v-c3:not(.lv) #squad-v .c3-r.c3-r.on .c3-v.c3-v{height:36px;padding:10px 12px}
+#phone.v-c3:not(.lv) #squad-v .c3-r.c3-r.on .c3-b.c3-b{width:42px}
+#phone.v-c3:not(.lv) #squad-v .c3-r.c3-r.on .c3-v.c3-v{min-width:48px;width:48px;padding:0 8px;border-color:transparent;font:750 14px/20px 'Ubuntu Sans',Ubuntu,var(--font-ui)}
 #phone.v-c3.lv #squad-v .c3-r .c3-x.c3-x{background:#2a3046;border-color:#db3300;color:#f5f7fa}
 #phone.v-c3 #squad-v .c3-x img{display:block;width:14px;height:14px}
 #phone.v-c3 #squad-v .c3-x:disabled{visibility:hidden}
 #phone.v-c3 #squad-v .v-tg:has(.c3-tip){position:relative;z-index:30}
 #phone.v-c3 #squad-v .c3-tip{position:absolute;left:0;right:0;bottom:calc(100% + 2px);height:0;z-index:8;color:var(--sem-color-bg-tooltip-alt,#343f56);filter:drop-shadow(0 4px 4px var(--sem-color-effect-shadow,rgba(21,25,35,.1)));animation:c3TipIn .2s ease-out,c3Bob .9s ease-in-out .25s 2}
-#phone.v-c3 #squad-v .c3-pop{position:absolute;right:-12px;bottom:6px;width:284px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--sem-color-bg-tooltip-alt,#343f56)}
-#phone.v-c3 #squad-v .c3-pop p{margin:0;width:100%;font:400 12px/16px Ubuntu,var(--font-ui);color:var(--sem-color-text-gray-inverted,#fff)}
+#phone.v-c3 #squad-v .c3-pop{position:absolute;right:-12px;bottom:6px;width:284px;box-sizing:border-box;display:flex;flex-direction:row;align-items:flex-start;gap:6px;padding:8px;border-radius:8px;background:var(--sem-color-bg-tooltip-alt,#343f56)}
+#phone.v-c3 #squad-v .c3-px{flex:none;display:block;width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer} /* 7 Dec: Figma 7175-148730, X instead of the Close button */
+#phone.v-c3 #squad-v .c3-px>svg{display:block}
+#phone.v-c3 #squad-v .c3-pop p{margin:0;flex:1 1 0;min-width:0;font:400 12px/16px Ubuntu,var(--font-ui);color:var(--sem-color-text-gray-inverted,#fff)}
 #phone.v-c3 #squad-v .c3-pa{display:flex;justify-content:flex-end;gap:4px;width:100%}
 #phone.v-c3 #squad-v .c3-pc{display:flex;align-items:center;justify-content:center;height:24px;padding:0 8px;border:0;border-radius:6px;background:var(--sem-color-bg-gray-emphasis-default,#151923);color:var(--sem-color-text-gray-inverted,#fff);font:700 11px/14px Ubuntu,var(--font-ui);text-transform:uppercase;cursor:pointer}
 #phone.v-c3 #squad-v .c3-pt{position:absolute;left:auto;right:124px;bottom:0;display:block;width:12px;height:6px;margin-left:0} /* 1 Dec: pointer in the middle of the tooltip (284px wide, right:-16px) */
 @keyframes c3TipIn{from{opacity:0}to{opacity:1}}
+/* 7 Dec: coloured player card gradient = Figma 7406-177550 (team colour at the top fading to grey by 41%, under a 70% white layer; white stats panel) */
+#phone.v-c3:not(.lv) #squad-v .p-tl>.p-t.c2{--c2-tm:#37a25c;--c2-bg:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)),linear-gradient(180deg,var(--c2-tm) 0%,var(--sem-color-bg-gray-medium-default,#e2e8f8) 47.017%);--c2-bd:var(--sem-color-border-container-low,#d1d9eb)}
+#phone.v-c3:not(.lv) #squad-v .p-tl>.p-t.c2.vi{--c2-tm:#c8323f;--c2-bg:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)),linear-gradient(180deg,var(--c2-tm) 0%,var(--sem-color-bg-gray-medium-default,#e2e8f8) 47.017%)}
+#phone.v-c3:not(.lv) #squad-v .p-tl>.p-t.c2 .c2-ct.c2-ct{border-radius:var(--sem-border-radius-12,12px);background:var(--sem-color-bg-gray-pale-default,#fff);-webkit-backdrop-filter:blur(2.6px);backdrop-filter:blur(2.6px)}
+#phone.v-c3 #squad-v .c3-rmt{position:absolute;left:50%;bottom:calc(100% + 2px);z-index:9;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 4px 4px var(--sem-color-effect-shadow,rgba(21,25,35,.1)));animation:c3RmT .2s ease-out both} /* 7 Dec: Figma 7175-148584 */
+#phone.v-c3 #squad-v .c3-rmt.c3-rst{animation:none}
+#phone.v-c3 #squad-v .c3-rb{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:8px;background:var(--sem-color-bg-tooltip-alt,#343f56);color:#fff;font:400 12px/16px Ubuntu,var(--font-ui);white-space:nowrap}
+#phone.v-c3 #squad-v .c3-rx{flex:none;display:block;width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+#phone.v-c3 #squad-v .c3-rx>svg,#phone.v-c3 #squad-v .c3-rp{display:block}
+#phone.v-c3 #squad-v .v-tg:has(.c3-rmt){position:relative;z-index:30}
+@keyframes c3RmT{from{opacity:0;transform:translate(-50%,4px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){#phone.v-c3 #squad-v .c3-rmt{animation:none}}
+
 @keyframes c3Bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){#phone.v-c3 #squad-v .c3-tip{animation:none}}
 #phone.v-c3 #squad-v .c3-x{color:var(--sem-color-text-gray-emphasis,#151923)}
@@ -5678,9 +5698,9 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
   const avgV=(id,m)=>id==='goals'?{h:`${avgIc('goals')}${m.tot}`,a:`${m.tot} goals this season`}:/^(cards|ycard|rcard)$/.test(id)?{h:`<span class="avg-cp">${CARD_IC('var(--sem-fg-yellow-bold,#d6b300)')}${m.yc}</span><span class="avg-cp">${CARD_IC('var(--sem-fg-red-bold,#ff0042)')}${m.rc}</span>`,a:`${m.yc} yellow and ${m.rc} red cards this season`}:{h:`${avgIc(id)}${m.avg}`,a:`Average ${m.avg} per game`}; /* 19 Nov: goals and cards show season totals, cards yellow + red together */
   const c3Row=(id,i)=>{const t=tgt(id), ln=glLine(id), mn=LR(id).min, mx=maxL(id), nm=stat(id).name;
     const c5=[0,1,2,3,4].map(k=>S.squad.map(pid=>byId[pid]).filter(Boolean).map(p=>vMk(p,id)).filter(Boolean).reduce((a,m)=>a+(m.l5[k]||0),0));
-    const tip=i===0&&!S._c3tip&&!S.targets.length?`<div class="c3-tip" style="--tp0:${(-(Date.now()-(S._tti||Date.now()))/1000).toFixed(2)}s" role="dialog" aria-label="How to add a target"><div class="c3-pop"><p>Tap the odd or the “ - ” , “ + ” to add the squad target into the betslip.</p><div class="c3-pa"><button type="button" class="c3-pc" data-act="c3Tip">Close</button></div></div><svg class="c3-pt" width="12" height="6" viewBox="136 0 12 6" aria-hidden="true"><path d="M140.586 4.58579L136 0H148L143.414 4.58579C142.633 5.36684 141.367 5.36683 140.586 4.58579Z" fill="currentColor"/></svg></div>`:'';
+    const tip=i===0&&!S._c3tip&&!S.targets.length?`<div class="c3-tip" style="--tp0:${(-(Date.now()-(S._tti||Date.now()))/1000).toFixed(2)}s" role="dialog" aria-label="How to add a target"><div class="c3-pop"><p>Tap the odd or the “ - ” , “ + ” to add the squad target into the betslip.</p><button type="button" class="c3-px" data-act="c3Tip" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17.6569 16.2426L13.4142 12L17.6569 7.75736C18.0479 7.36633 18.0472 6.73347 17.6569 6.34315C17.2665 5.95282 16.6337 5.95212 16.2426 6.34315L12 10.5858L7.75736 6.34315C7.36704 5.95282 6.73418 5.95212 6.34315 6.34315C5.95212 6.73418 5.95282 7.36704 6.34315 7.75736L10.5858 12L6.34315 16.2426C5.95212 16.6337 5.95282 17.2665 6.34315 17.6569C6.73347 18.0472 7.36633 18.0479 7.75736 17.6569L12 13.4142L16.2426 17.6569C16.633 18.0472 17.2658 18.0479 17.6569 17.6569C18.0479 17.2658 18.0472 16.633 17.6569 16.2426Z" fill="#fff" fill-rule="evenodd" clip-rule="evenodd"/></svg></button></div><svg class="c3-pt" width="12" height="6" viewBox="136 0 12 6" aria-hidden="true"><path d="M140.586 4.58579L136 0H148L143.414 4.58579C142.633 5.36684 141.367 5.36683 140.586 4.58579Z" fill="currentColor"/></svg></div>`:'';
     return `<div class="c3-r${t?' on':''}" data-id="${id}"><div class="c3-tx"><b>${avgIc(id)}${nm}</b><span class="c3-l5" aria-label="Collective last 5: ${c5.join(', ')}">${c5.map((n,k)=>`<i${k===4?' class="last"':''}>${n}</i>`).join('')}</span><span class="c3-ds">Squad collective form</span></div>
-      <div class="c3-sel">${tip}<button type="button" class="c3-b" data-act="c3Set" data-id="${id}" data-d="-1" ${t&&ln<=mn?'disabled':''} aria-label="${t?'Decrease':'Add'} ${nm}">${KI('tg_minus',16,16)}</button><button type="button" class="c3-v" data-act="${t?'c3Rm':'c3Set'}" data-id="${id}" data-d="0" aria-pressed="${!!t}" aria-label="${t?`Remove ${nm} ${ln}+ from the betslip`:`Add ${nm} ${ln}+ to the betslip`}">${ln}+</button><button type="button" class="c3-b" data-act="c3Set" data-id="${id}" data-d="1" ${ln>=mx?'disabled':''} aria-label="${t?'Increase':'Add'} ${nm}">${KI('tg_plus',16,16)}</button></div></div>`;};
+      <div class="c3-sel">${tip}${t&&S._c3rmId===id?`<span class="c3-rmt${Date.now()-S._c3rmT<400?'':' c3-rst'}" role="status"><span class="c3-rb"><span>Tap again to remove</span><button type="button" class="c3-rx" data-act="c3RmX" aria-label="Close the hint"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17.6569 16.2426L13.4142 12L17.6569 7.75736C18.0479 7.36633 18.0472 6.73347 17.6569 6.34315C17.2665 5.95282 16.6337 5.95212 16.2426 6.34315L12 10.5858L7.75736 6.34315C7.36704 5.95282 6.73418 5.95212 6.34315 6.34315C5.95212 6.73418 5.95282 7.36704 6.34315 7.75736L10.5858 12L6.34315 16.2426C5.95212 16.6337 5.95282 17.2665 6.34315 17.6569C6.73347 18.0472 7.36633 18.0479 7.75736 17.6569L12 13.4142L16.2426 17.6569C16.633 18.0472 17.2658 18.0479 17.6569 17.6569C18.0479 17.2658 18.0472 16.633 17.6569 16.2426Z" fill="#fff" fill-rule="evenodd" clip-rule="evenodd"/></svg></button></span><svg class="c3-rp" width="12" height="6" viewBox="72.5 0 12 6" aria-hidden="true"><path d="M77.0858 4.58579L72.5 0H84.5L79.9142 4.58579C79.1332 5.36684 77.8668 5.36683 77.0858 4.58579Z" fill="#343F56"/></svg></span>`:''}<button type="button" class="c3-b" data-act="c3Set" data-id="${id}" data-d="-1" ${t&&ln<=mn?'disabled':''} aria-label="${t?'Decrease':'Add'} ${nm}">${KI('tg_minus',16,16)}</button><button type="button" class="c3-v" data-act="${t?'c3Rm':'c3Set'}" data-id="${id}" data-d="0" aria-pressed="${!!t}" aria-label="${t?`Remove ${nm} ${ln}+ from the betslip`:`Add ${nm} ${ln}+ to the betslip`}">${ln}+</button><button type="button" class="c3-b" data-act="c3Set" data-id="${id}" data-d="1" ${ln>=mx?'disabled':''} aria-label="${t?'Increase':'Add'} ${nm}">${KI('tg_plus',16,16)}</button></div></div>`;};
   const glSection=()=>{const k=S.targets.length;
     if(C3()) return `<section class="d-sec d-goals c3t"><h3 class="c3-h">Select up to 6 targets for the squad</h3><div class="c3-box">${glOrder().map((id,i)=>{const na=naFor(id); if(!na.length) return c3Row(id,i); const nm=stat(id).name; /* 30 Nov: a target some squad players can't count towards stays in the list, with a Swap button per player */ return `<div class="c3-r c3-na" data-id="${id}"><div class="c3-tx"><b>${avgIc(id)}${nm}</b><span class="c3-ds">Not available for ${na.map(p=>p.name).join(' & ')}</span><div class="gl-sw">${na.map(p=>`<button type="button" class="gl-swb" data-act="mSwap" data-id="${p.id}" data-g="${id}" aria-label="Swap ${p.name} to unlock ${nm}">${KI('swap_fg',20,20)}<span>Swap ${p.name}</span></button>`).join('')}</div></div></div>`;}).join('')}</div></section>`; /* 27 Nov · Cards - Targets: Figma 7173-114041 */
     return `<section class="d-sec d-goals"><div class="gl-card"><div class="gl-top"><b>${C2()?`You can select up to ${glOrder().length} targets`:'Set collective targets'}</b><span class="gl-cnt">${k} Target${k!==1?'s':''}</span>${V?'':`<button class="gl-rst" data-act="gReset" ${k?'':'disabled'}>Reset</button>`}</div>
@@ -6459,7 +6479,7 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
       <div class="vc-st" role="group" aria-label="Stat">${pStatsF().map(([id,l])=>`<button data-act="pStat" data-s="${id}" aria-pressed="${st===id}">${l}</button>`).join('')}</div></div>${VK_NOTE}`
       :`<div class="p-so" role="group" aria-label="Filters">${(v==='v'||X)&&window.__sw&&!C2()?`<span class="vk-sw" role="group" aria-label="Show stats or odds">${[['stats','Stats',true],['odds','Odds',false]].map(([k,l,a])=>`<button type="button" data-act="mSw" data-v="${k}" aria-pressed="${!!window.__avg===a}">${l}</button>`).join('')}</span>`:''}${DD?[['villa','logoHome'],['juve','logoAway']].map(([t,logo])=>`<button class="p-tf" data-act="pTeam" data-t="${t}" aria-pressed="${S.pteam===t}" aria-label="${TEAMS[t].name}">${KI(logo,16,16,'png')}</button>`).join('')+'<i class="p-sp" aria-hidden="true"></i>':''}${pStatsF().map(([id,l])=>`<button data-act="pStat" data-s="${id}" aria-pressed="${st===id}">${l}</button>`).join('')}</div>
       <div class="p-tl">${(v==='v'||X)?vkNoteIn(pTiles(),st):pTiles()}</div>`))}
-      ${C2()&&!S.pcont?(C3()&&EDW()&&S.vEdit?'':`<button type="button" class="c2-go${C3()&&((g)=>g&&g.offsetHeight)(document.querySelector('#phone .c2-go'))?' c3-gst':''}" data-act="pCont">${C3()?'<span>Continue</span><small>Step 1 of 2</small>':'Continue to targets'}</button>`):''}
+      ${C2()&&!S.pcont?(C3()&&EDW()&&S.vEdit?'':`<button type="button" class="c2-go${C3()&&((g)=>g&&g.offsetHeight)(document.querySelector('#phone .c2-go'))?' c3-gst':''}" data-act="pCont">${C3()?'<span>CONTINUE TO TARGETS</span><small>Step 1 of 2</small>':'Continue to targets'}</button>`):''}
     </div>`;
   };
   /* ---- 4 · 3D pitch page: pitch on top (players stand upright on it), pick from the cards below, targets follow in the same page ---- */
@@ -7025,9 +7045,10 @@ function make(v,root,host,_PL=PL,_byId=byId,_TEAMS=TEAMS,_KI=KI){
       case 'editGoals':S.done=false;S.slip=false;S.placed=false;S.step=G?'goals':'goals';break;
       case 'tAddToggle':S.adding=!S.adding;break;
       case 'tAdd':{if((M&&S.elig==='grey'&&naFor(d.id).length))return;const p=presets(d.id);S.targets.push({id:d.id,line:K?Math.max(1,mdn(d.id)):(p[1]||p[0])[1]});S.adding=false;S.done=false;if(M&&naFor(d.id).length&&S.errStyle==='sheet')S.modal={t:'build',id:d.id};break;}
-      case 'c3Set':{const id=d.id, dd=+d.d||0; S._c3tip=true; S._c3rm=false; if(!tgt(id)) glSet(id,glLine(id)+(dd>0?dd*stp(id):0)); else if(dd) glSet(id,glLine(id)+dd*stp(id)); if(!S.vEdit){ S.slip=true; if(M) S.slipSig=sig(); if(!S._vbs){ bumpSlip(null); S._vbs=true; } } queueMicrotask(()=>{const f=document.querySelector('#phone .k-fab .h-odds b'); if(!f) return; f.classList.remove('vk-pl'); void f.offsetWidth; f.classList.add('vk-pl');}); break;} /* 27 Nov · Cards - Targets: a tap puts the target straight in the betslip; − / + change it there */
-      case 'c3Rm':{S._c3tip=true; S._c3rm=true; S.targets=S.targets.filter(t=>t.id!==d.id); S.done=false; if(!S.vEdit){ if(!S.targets.length) S.slip=false; else if(M) S.slipSig=sig(); } break;} /* the bin takes it out of the betslip */
+      case 'c3Set':{const id=d.id, dd=+d.d||0; S._c3tip=true; S._c3rm=false; if(!tgt(id)&&!S._c3rmS){ S._c3rmS=true; S._c3rmId=id; S._c3rmT=Date.now(); } else if(S._c3rmId&&S._c3rmId!==id) S._c3rmId=null; /* a tap on another target's buttons closes the hint */ /* 7 Dec: 'Tap to remove' hint on the first target added */ if(!tgt(id)) glSet(id,glLine(id)+(dd>0?dd*stp(id):0)); else if(dd) glSet(id,glLine(id)+dd*stp(id)); if(!S.vEdit){ S.slip=true; if(M) S.slipSig=sig(); if(!S._vbs){ bumpSlip(null); S._vbs=true; } } queueMicrotask(()=>{const f=document.querySelector('#phone .k-fab .h-odds b'); if(!f) return; f.classList.remove('vk-pl'); void f.offsetWidth; f.classList.add('vk-pl');}); break;} /* 27 Nov · Cards - Targets: a tap puts the target straight in the betslip; − / + change it there */
+      case 'c3Rm':{S._c3tip=true; S._c3rm=true; S._c3rmId=null; S.targets=S.targets.filter(t=>t.id!==d.id); S.done=false; if(!S.vEdit){ if(!S.targets.length) S.slip=false; else if(M) S.slipSig=sig(); } break;} /* the bin takes it out of the betslip */
       case 'c3Tip':S._c3tip=true;break;
+      case 'c3RmX':S._c3rmId=null;break; /* 7 Dec: close the 'Tap again to remove' hint */
       case 'gStep':{const id=d.id; glSet(id,glLine(id)+(+d.d)*stp(id)); if(V&&!W){ if(!S.vEdit) S.slip=false; queueMicrotask(()=>{const o=root.querySelector('.vk-pc:not(.vk-lk) .vk-go i')||root.querySelector('.vk-od')||root.querySelector('.vk-ot'); if(!o) return; o.classList.remove('vk-pl'); void o.offsetWidth; o.classList.add('vk-pl');}); } break; /* the odds tag pulses on every + / − */}
       case 'gAdd':glFlip();glSet(d.id,glLine(d.id));if(V&&!W&&!S.vEdit) S.slip=false; /* 3.1 / 3.2: changes wait for Add to betslip */if(v==='v'||X){const el=root.querySelector(`.gl-r[data-id="${d.id}"]`), r0=el&&el.getBoundingClientRect(); if(r0&&!matchMedia('(prefers-reduced-motion: reduce)').matches) queueMicrotask(()=>{const n=root.querySelector(`.vk-tr[data-id="${d.id}"]`); if(!n) return; const r1=n.getBoundingClientRect(), k=(r1.width/n.offsetWidth)||1; n.animate([{transform:`translate(${(r0.left-r1.left)/k}px,${(r0.top-r1.top)/k}px)`,opacity:.5},{transform:'none',opacity:1}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});});}break;
       case 'gResetOne':glSet(d.id,mdn(d.id));break;
