@@ -4228,6 +4228,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes obJIn{from{opacity:0;transform:translateY(8px) scale(.4)}to{opacity:1;transform:none}}
 @keyframes obJHop{0%,100%{transform:none}40%{transform:translateY(-5px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){#phone .ob-ch>.ob-j{animation:none}}
+#phone .ob-tt.ob-a .ob-ts>b{animation:obBtn 4.4s ease infinite}
+#phone .ob-tt.ob-a.ob-d .ob-ts>b{animation-delay:.55s}
+@keyframes obBtn{0%,30%{background-color:#f7f9fc;border-color:#e2e8f8;color:#3a7824}38%,92%{background-color:#ff3c00;border-color:transparent;color:#fff}100%{background-color:#f7f9fc;border-color:#e2e8f8;color:#3a7824}}
+@media (prefers-reduced-motion:reduce){#phone .ob-tt.ob-a .ob-ts>b{animation:none;background:var(--sem-color-bg-primary-default,#ff3c00);border-color:transparent;color:#fff}}
 @keyframes obUp{from{transform:translateY(100%)}to{transform:none}}
 @keyframes obInR{from{transform:translateX(100%)}to{transform:none}}
 @keyframes obInL{from{transform:translateX(-100%)}to{transform:none}}
